@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WATU | Empowering Independence in Adelaide & Beyond</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f5f5f7;
+            color: #1d1d1f;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.6;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+        }
+
+        .ios-card {
+            background: white;
+            border-radius: 2rem;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .ios-card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.1);
+        }
+
+        /* Tactile Image Response */
+        img {
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), filter 0.3s ease;
+        }
+        
+        img:active {
+            transform: scale(0.96) !important;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #0056b3 0%, #2d8a6a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-ios {
+            border-radius: 999px;
+            padding: 0.8rem 2rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-ios-primary {
+            background: #007AFF;
+            color: white;
+        }
+
+        .btn-ios-primary:hover {
+            background: #0062cc;
+            transform: translateY(-2px);
+        }
+
+        .ios-squircle {
+            border-radius: 22.5% / 22.5%;
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s ease; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Active Modal & Lightbox Styles */
+        .modal-backdrop, .lightbox-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .ios-input {
+            width: 100%;
+            background: #f5f5f7;
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: 1rem;
+            padding: 1.2rem;
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+            outline-color: #007AFF;
+            font-weight: 500;
+        }
+
+        .lightbox-img {
+            max-width: 90vw;
+            max-height: 80vh;
+            border-radius: 1.5rem;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+            transform: scale(0.9);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-active .lightbox-img {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Lightbox Container -->
+    <div id="lightbox" class="lightbox-backdrop" onclick="closeLightbox()">
+        <div class="relative flex flex-col items-center">
+            <img id="lightbox-content" src="" class="lightbox-img" onclick="event.stopPropagation()">
+            <button class="mt-8 bg-white/20 hover:bg-white/30 text-white px-8 py-3 rounded-full font-bold backdrop-blur-md transition-all">Close Tap View</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-black/10">
+        <div class="max-w-7xl mx-auto px-6 h-18 flex items-center justify-between py-4">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-[#007AFF] ios-squircle flex items-center justify-center text-white font-black text-xl shadow-lg shadow-blue-500/30">W</div>
+                <span class="font-extrabold tracking-tight text-2xl text-slate-900">WATU</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-[14px] font-bold text-slate-700">
+                <a href="#hero" class="hover:text-blue-600 transition-colors">Experience</a>
+                <a href="#identity" class="hover:text-blue-600 transition-colors">Identity</a>
+                <a href="#story" class="hover:text-blue-600 transition-colors">Story</a>
+                <a href="#services" class="hover:text-blue-600 transition-colors">Services</a>
+                <a href="#presence" class="hover:text-blue-600 transition-colors">Academy</a>
+            </div>
+            <button onclick="toggleModal('support-modal')" class="btn-ios btn-ios-primary text-xs px-6 py-2.5">Refer Participant</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="pt-40 pb-24 px-6 min-h-screen flex items-center">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-8 animate__animated animate__fadeInUp">
+                <div class="flex items-center gap-3">
+                    <div class="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-extrabold uppercase tracking-widest border border-blue-200">
+                        NDIS REGISTERED PROVIDER
+                    </div>
+                    <div class="flex items-center gap-2 text-[11px] font-extrabold text-green-700 bg-green-100 px-3 py-1.5 rounded-full border border-green-200">
+                        <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
+                        IMMEDIATE CAPACITY
+                    </div>
+                </div>
+                <h1 class="text-6xl md:text-[5.5rem] font-black leading-[1.05] tracking-tight text-slate-900">
+                    Empowering Lives, <br><span class="gradient-text">Nurturing Souls.</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-slate-600 font-semibold leading-relaxed max-w-lg">
+                    Providing the <span class="text-slate-900 font-extrabold italic">"firm place to stand"</span> so you can lead your best life. Proudly serving Greater Adelaide and Mount Gambier.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <button onclick="toggleModal('support-modal')" class="btn-ios btn-ios-primary text-lg px-12 py-4.5 shadow-2xl shadow-blue-500/40">Refer a Participant</button>
+                    <a href="#story" class="btn-ios bg-white border border-slate-200 text-slate-800 text-lg px-12 py-4.5 hover:bg-slate-50 flex items-center gap-2 shadow-sm">Read Our Story</a>
+                </div>
+            </div>
+            <div class="relative animate__animated animate__fadeInRight">
+                <div class="ios-card aspect-square relative group shadow-2xl border-none">
+                    <img src="http://www.psychologicalscience.org/redesign/wp-content/uploads/2017/05/PAFF_051917_Caregiving.jpg" 
+                         alt="Heartfelt caregiving moment" 
+                         onclick="openLightbox(this.src)"
+                         class="w-full h-full object-cover transition-all duration-700 hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none"></div>
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                        <div class="bg-white/20 backdrop-blur-xl p-4 rounded-full text-white font-bold text-xs uppercase tracking-widest border border-white/30">Tap to expand</div>
+                    </div>
+                </div>
+                <div class="absolute -bottom-8 -right-8 px-8 py-5 glass ios-card shadow-2xl text-blue-700 font-extrabold text-base animate__animated animate__bounceIn animate__delay-1s border border-white/60">
+                    50+ Active Support Workers
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Identity Hub -->
+    <section id="identity" class="py-28 px-6 bg-[#F5F5F7]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 space-y-4">
+                <h2 class="text-blue-700 font-black tracking-widest text-sm uppercase">Brand Identity Gallery</h2>
+                <h3 class="text-4xl md:text-6xl font-black tracking-tight text-slate-900">The Evolution of WATU.</h3>
+                <p class="text-slate-600 font-bold text-lg max-w-2xl mx-auto leading-relaxed text-center">A curated selection of creative directions. Choose the mark that best captures the heart and professional future of our services.</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-12 text-center md:text-left">
+                <div class="lg:w-1/3 space-y-4 text-left">
+                    <button onclick="switchTab('unity')" class="tab-btn active w-full p-7 ios-card flex items-center justify-between border-2 border-transparent bg-white shadow-md group" data-id="unity">
+                        <div>
+                            <p class="font-black text-xl group-hover:text-blue-600 transition-colors text-slate-900">The Signature Choice</p>
+                            <p class="text-sm font-semibold text-slate-500">Lead Brand Identity</p>
+                        </div>
+                        <div class="w-3 h-3 rounded-full bg-blue-600 shadow-md shadow-blue-500/50"></div>
+                    </button>
+                    <button onclick="switchTab('hands')" class="tab-btn w-full p-7 ios-card flex items-center justify-between border-2 border-transparent bg-white shadow-md group" data-id="hands">
+                        <div>
+                            <p class="font-black text-xl group-hover:text-teal-600 transition-colors text-slate-900">Supportive Hands</p>
+                            <p class="text-sm font-semibold text-slate-500">Nurturing & Safety Focus</p>
+                        </div>
+                        <div class="w-3 h-3 rounded-full bg-teal-500"></div>
+                    </button>
+                    <button onclick="switchTab('infinity')" class="tab-btn w-full p-7 ios-card flex items-center justify-between border-2 border-transparent bg-white shadow-md group" data-id="infinity">
+                        <div>
+                            <p class="font-black text-xl group-hover:text-slate-900 transition-colors text-slate-900 text-slate-900">Infinity Bond</p>
+                            <p class="text-sm font-semibold text-slate-500">Continuity & Trust</p>
+                        </div>
+                        <div class="w-3 h-3 rounded-full bg-slate-900"></div>
+                    </button>
+                </div>
+
+                <div class="lg:w-2/3">
+                    <div id="unity-content" class="tab-content active p-10 bg-white ios-card min-h-[500px] border-none shadow-xl">
+                        <div class="mb-10 p-8 bg-blue-50 rounded-[1.5rem] border border-blue-200">
+                            <h4 class="font-black text-blue-800 text-lg mb-3 text-center md:text-left">Primary Identity Rationale</h4>
+                            <p class="text-base text-slate-700 font-medium leading-relaxed italic text-center md:text-left">"This concept balances professional authority with personal approachability. The sharp, clean geometry projects organizational competence and reliability essential for NDIS participants."</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-8 mb-10">
+                            <img src="https://i.ibb.co/bMtjpDPJ/Gemini-Generated-Image-e5afcje5afcje5af-1.jpg" onclick="openLightbox(this.src)" class="rounded-[2rem] shadow-xl hover:scale-105 transition-all aspect-square object-cover">
+                            <img src="https://i.ibb.co/ny4cNhk/Gemini-Generated-Image-miadqumiadqumiad-1.jpg" onclick="openLightbox(this.src)" class="rounded-[2rem] shadow-xl hover:scale-105 transition-all aspect-square object-cover">
+                        </div>
+                        <div class="space-y-8">
+                            <img src="https://i.ibb.co/9mmGpFPG/Gemini-Generated-Image-gukv58gukv58gukv.jpg" onclick="openLightbox(this.src)" class="w-full rounded-[2rem] shadow-xl border border-black/5 hover:scale-[1.01] transition-all">
+                            <img src="https://i.ibb.co/QjYrh8YH/Gemini-Generated-Image-8u3r3h8u3r3h8u3r.jpg" onclick="openLightbox(this.src)" class="w-full rounded-[2rem] shadow-xl border border-black/5 hover:scale-[1.01] transition-all">
+                        </div>
+                    </div>
+                    
+                    <div id="hands-content" class="tab-content p-10 bg-white ios-card min-h-[500px] shadow-xl">
+                        <div class="mb-10 p-8 bg-teal-50 rounded-[1.5rem] border border-teal-200">
+                            <h4 class="font-black text-teal-800 text-lg mb-3">Nurturing Rationale</h4>
+                            <p class="text-base text-slate-700 font-medium leading-relaxed italic">"This direction focuses on our 'Safe Hands' promise. The cradling geometry suggests transparency and emotional safety."</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-8">
+                            <img src="https://i.ibb.co/sdH0BVvd/Gemini-Generated-Image-u30yfmu30yfmu30y.jpg" onclick="openLightbox(this.src)" class="rounded-[2rem] shadow-xl hover:scale-105 transition-all aspect-square object-cover">
+                            <img src="https://i.ibb.co/hxGLnXRL/Gemini-Generated-Image-xhxxq0xhxxq0xhxx.jpg" onclick="openLightbox(this.src)" class="rounded-[2rem] shadow-xl hover:scale-105 transition-all aspect-square object-cover">
+                        </div>
+                    </div>
+                    
+                    <div id="infinity-content" class="tab-content p-10 bg-white ios-card min-h-[500px] shadow-xl">
+                        <div class="mb-10 p-8 bg-slate-100 rounded-[1.5rem] border border-slate-300">
+                            <h4 class="font-black text-slate-800 text-lg mb-3">Continuity Rationale</h4>
+                            <p class="text-base text-slate-700 font-medium leading-relaxed italic">"Symbolizing a 'Friend for Life'. The unbroken loops represent a commitment that extends beyond standard service hours."</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-8">
+                            <img src="https://i.ibb.co/S4FzY5sv/a-modern-minimalist-logo-design-for-watu-XDy-Ddlkj-S4my-Jft2xhxhpg-3-Ib7n-TXRPKRKvo-YSKu9k-Q-sd-1.jpg" onclick="openLightbox(this.src)" class="rounded-[2rem] shadow-xl hover:scale-105 transition-all aspect-square object-cover">
+                            <img src="https://i.ibb.co/xqL2N6q2/a-modern-brand-mark-for-watu-care-servic-DGt-FNw-ESRKmlj-DE6-Ut-4s-Q-zpej2w5t-Q4-GYIma7-Sk-Y1aw-cover-s.jpg" onclick="openLightbox(this.src)" class="rounded-[2rem] shadow-xl hover:scale-105 transition-all aspect-square object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Swahili Story -->
+    <section id="story" class="py-28 px-6 bg-white">
+        <div class="max-w-4xl mx-auto space-y-16">
+            <div class="text-center">
+                <h2 class="text-sm font-black text-blue-700 tracking-[0.2em] uppercase mb-4">Our DNA</h2>
+                <h3 class="text-4xl md:text-7xl font-black tracking-tight text-slate-900">Watu means <span class="text-blue-600">People.</span></h3>
+            </div>
+            <div class="ios-card bg-slate-50 p-12 relative shadow-none border-slate-100 text-center md:text-left">
+                <div class="absolute top-0 right-0 p-8 opacity-[0.03] text-[150px] font-black italic select-none hidden lg:block">WATU</div>
+                <div class="relative z-10 space-y-8">
+                    <p class="text-2xl md:text-3xl leading-relaxed font-bold text-slate-800">
+                        Derived from the Swahili word for <span class="text-blue-600 underline decoration-blue-200">People</span>, Watu Care Services was founded on a simple principle: human connection is the core of healing.
+                    </p>
+                    <p class="text-xl leading-relaxed text-slate-600 font-semibold">
+                        We don't just provide "support workers"—we find your <span class="text-slate-900 font-extrabold underline decoration-blue-500">perfect match</span>. Whether it’s sharing a hobby or learning a new skill, our service is built around your individual essence.
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-8 pt-8">
+                        <div class="p-8 bg-white rounded-[2rem] shadow-sm border border-slate-200">
+                            <h4 class="font-black text-blue-700 text-xl mb-3">Our Mission</h4>
+                            <p class="text-base text-slate-600 font-bold">To move the earth for our participants by providing the firmest foundations of care.</p>
+                        </div>
+                        <div class="p-8 bg-white rounded-[2rem] shadow-sm border border-slate-200">
+                            <h4 class="font-black text-teal-600 text-xl mb-3">Our Vision</h4>
+                            <p class="text-base text-slate-600 font-bold">To be the gold standard for humanized disability support globally.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Presence Academy -->
+    <section id="presence" class="py-28 px-6 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-600/30 blur-[150px] -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-20 space-y-4">
+                <h2 class="text-blue-400 font-black tracking-widest text-sm uppercase">Presence Academy</h2>
+                <h3 class="text-4xl md:text-6xl font-black tracking-tight leading-tight">Mastering Your <span class="text-blue-500">Digital Care.</span></h3>
+                <p class="text-slate-300 max-w-2xl mx-auto text-xl font-bold leading-relaxed">Elevating your brand means humanizing every digital touchpoint. Build an online presence that feels like home.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="ios-card bg-white/10 border-white/20 p-12 hover:bg-white/15 transition-all group">
+                    <h4 class="text-3xl font-black mb-6 flex items-center gap-4">
+                        <span class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-base shadow-lg shadow-blue-500/50 text-white">1</span>
+                        Humanizing Content
+                    </h4>
+                    <ul class="space-y-6 text-slate-200 font-bold text-lg">
+                        <li class="flex gap-3">
+                            <span class="text-blue-400 text-2xl">→</span> 
+                            <div><strong>Real Milestones:</strong> Share wins to show authentic impact.</div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-blue-400 text-2xl">→</span> 
+                            <div><strong>Authentic Faces:</strong> Real team photos build trust instantly.</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="ios-card bg-white/10 border-white/20 p-12 hover:bg-white/15 transition-all group">
+                    <h4 class="text-3xl font-black mb-6 flex items-center gap-4">
+                        <span class="w-10 h-10 rounded-full bg-teal-500 flex items-center justify-center text-base shadow-lg shadow-teal-500/50 text-white">2</span>
+                        Online Trust Signals
+                    </h4>
+                    <ul class="space-y-6 text-slate-200 font-bold text-lg">
+                        <li class="flex gap-3">
+                            <span class="text-teal-400 text-2xl">→</span> 
+                            <div><strong>Capacity Updates:</strong> Always show real-time availability.</div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-teal-400 text-2xl">→</span> 
+                            <div><strong>Radical Accessibility:</strong> Contrast and fonts are acts of caring.</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-28 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 space-y-4">
+                <h3 class="text-4xl md:text-7xl font-black tracking-tight leading-tight text-slate-900">Accredited NDIS Support.</h3>
+                <p class="text-xl md:text-2xl text-slate-600 font-bold max-w-3xl mx-auto leading-relaxed">Adelaide & Mount Gambier based services.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="ios-card p-12 space-y-5 bg-white shadow-lg hover:border-blue-500 transition-all border-2 border-transparent group">
+                    <h3 class="text-3xl font-black text-slate-900">SIL & STA</h3>
+                    <p class="text-lg text-slate-600 font-semibold leading-relaxed">24/7 in-home support designed for personal growth and safety.</p>
+                    <div class="pt-6 flex items-center gap-3 text-blue-600 font-black text-lg group-hover:gap-5 transition-all">Learn more <span>→</span></div>
+                </div>
+                <div class="ios-card p-12 space-y-5 bg-white shadow-lg hover:border-blue-500 transition-all border-2 border-transparent group">
+                    <h3 class="text-3xl font-black text-slate-900">Community</h3>
+                    <p class="text-lg text-slate-600 font-semibold leading-relaxed">Engaging with social scenes, hobby groups, and local community events.</p>
+                    <div class="pt-6 flex items-center gap-3 text-blue-600 font-black text-lg group-hover:gap-5 transition-all">Learn more <span>→</span></div>
+                </div>
+                <div class="ios-card p-12 space-y-5 bg-white shadow-lg hover:border-blue-500 transition-all border-2 border-transparent group">
+                    <h3 class="text-3xl font-black text-slate-900">Transport</h3>
+                    <p class="text-lg text-slate-600 font-semibold leading-relaxed">Safe, reliable, and NDIS-accredited transport for all your connections.</p>
+                    <div class="pt-6 flex items-center gap-3 text-blue-600 font-black text-lg group-hover:gap-5 transition-all">Learn more <span>→</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white pt-28 pb-12 px-6 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto space-y-16">
+            <div class="grid md:grid-cols-4 gap-12 text-center md:text-left">
+                <div class="col-span-2 space-y-8">
+                    <div class="flex items-center justify-center md:justify-start gap-3">
+                        <div class="w-10 h-10 bg-[#007AFF] ios-squircle flex items-center justify-center text-white font-black text-2xl shadow-md">W</div>
+                        <span class="font-black tracking-tight text-3xl text-slate-900">WATU</span>
+                    </div>
+                    <p class="text-slate-600 text-lg leading-relaxed font-bold max-w-md mx-auto md:mx-0">
+                        WATU CARE SERVICES acknowledges and recognises the Boandik People as the traditional custodians of the land.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-black uppercase text-xs tracking-widest text-slate-400 mb-6 text-center md:text-left">Headquarters</h4>
+                    <p class="text-lg font-extrabold text-slate-900 text-center md:text-left">1/48 South Terrace,<br>Adelaide SA 5000</p>
+                </div>
+                <div>
+                    <h4 class="font-black uppercase text-xs tracking-widest text-slate-400 mb-6 text-center md:text-left">Get Support</h4>
+                    <p class="text-xl font-black text-blue-600 mb-2 text-center md:text-left">1300 871 071</p>
+                    <p class="text-lg font-extrabold text-slate-900 text-center md:text-left">hello@watu.com.au</p>
+                </div>
+            </div>
+            <div class="pt-12 border-t border-slate-100 text-center">
+                <p class="text-[11px] font-black tracking-[0.4em] text-slate-300 uppercase">
+                    © 2024 Watu Care Services Branding Revamp • Digital Platform V1.0
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Referral Modal -->
+    <div id="support-modal" class="modal-backdrop items-center justify-center p-6">
+        <div class="bg-white rounded-[3rem] w-full max-w-xl p-12 ios-card animate__animated animate__zoomIn shadow-2xl border-none">
+            <div class="flex justify-between items-center mb-10">
+                <h3 class="text-3xl font-black text-slate-900">Refer a Participant</h3>
+                <button onclick="toggleModal('support-modal')" class="text-slate-300 hover:text-slate-900 transition-colors p-2">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+            <form id="referralForm" onsubmit="event.preventDefault(); alert('Referral submitted successfully!'); toggleModal('support-modal');">
+                <input type="text" placeholder="Full Name" class="ios-input" required>
+                <input type="email" placeholder="Email Address" class="ios-input" required>
+                <select class="ios-input font-bold text-slate-700">
+                    <option>Supported Independent Living (SIL)</option>
+                    <option>Social & Community Participation</option>
+                    <option>Transport Services</option>
+                    <option>Respite & Short Term Accommodation</option>
+                </select>
+                <textarea placeholder="Tell us how we can help..." class="ios-input h-40" style="resize: none;"></textarea>
+                <button type="submit" class="btn-ios btn-ios-primary w-full py-5 text-xl shadow-xl shadow-blue-500/40">Secure Submission</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const content = document.getElementById('lightbox-content');
+            content.src = src;
+            lightbox.classList.add('modal-active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('modal-active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function toggleModal(id) {
+            const modal = document.getElementById(id);
+            if (modal.classList.contains('modal-active')) {
+                modal.classList.remove('modal-active');
+                document.body.style.overflow = 'auto';
+            } else {
+                modal.classList.add('modal-active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tabId + '-content').classList.add('active');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white', 'border-blue-600', 'shadow-blue-500/30');
+                btn.classList.add('bg-white', 'text-slate-900');
+            });
+            
+            const activeBtn = document.querySelector(`[data-id="${tabId}"]`);
+            activeBtn.classList.remove('bg-white', 'text-slate-900');
+            activeBtn.classList.add('bg-blue-600', 'text-white', 'border-blue-600', 'shadow-blue-500/30');
+        }
+
+        switchTab('unity');
+
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-xl');
+            } else {
+                nav.classList.remove('shadow-xl');
+            }
+        });
+    </script>
+</body>
+</html>
